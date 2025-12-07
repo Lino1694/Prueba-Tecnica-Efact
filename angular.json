@@ -59,7 +59,8 @@
               "buildTarget": "efact-prueba:build:production"
             },
             "development": {
-              "buildTarget": "efact-prueba:build:development"
+              "buildTarget": "efact-prueba:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
