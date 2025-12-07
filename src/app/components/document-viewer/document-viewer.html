@@ -1,0 +1,74 @@
+<div class="document-viewer">
+  <div class="sidebar">
+    <div class="tabs">
+      <button class="tab active" (click)="selectTab('document')">Documento</button>
+      <button class="tab" (click)="selectTab('create')">Crear</button>
+      <button class="tab" (click)="selectTab('convert')">Convertir a Factura Negociable</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h2>Gestión de Documentos</h2>
+      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+    </div>
+
+    <div class="content-area">
+      <div class="action-section">
+        <div class="preview-section">
+          <label class="action-label">Previsualizar:</label>
+          <div class="preview-buttons">
+            <button class="action-btn pdf-btn" (click)="previewPdf()">PDF</button>
+            <button class="action-btn xml-btn" (click)="previewXml()">XML</button>
+            <button class="action-btn cdr-btn" (click)="previewCdr()">CDR</button>
+          </div>
+        </div>
+
+        <div class="download-section">
+          <label class="action-label">Descargar:</label>
+          <div class="download-buttons">
+            <button class="action-btn pdf-btn download" (click)="downloadPdf()">PDF</button>
+            <button class="action-btn xml-btn download" (click)="downloadXml()">XML</button>
+            <button class="action-btn cdr-btn download" (click)="downloadCdr()">CDR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="document-display">
+        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+        <div *ngIf="xmlContent" class="document-content">
+          <div class="content-header">
+            <h3>Previsualización XML</h3>
+            <button class="close-btn" (click)="clearContent()">×</button>
+          </div>
+          <pre>{{ xmlContent }}</pre>
+        </div>
+
+        <div *ngIf="cdrContent" class="document-content">
+          <div class="content-header">
+            <h3>Previsualización CDR</h3>
+            <button class="close-btn" (click)="clearContent()">×</button>
+          </div>
+          <pre>{{ cdrContent }}</pre>
+        </div>
+
+        <div *ngIf="pdfUrl" class="document-content">
+          <div class="content-header">
+            <h3>Previsualización PDF</h3>
+            <button class="close-btn" (click)="clearContent()">×</button>
+          </div>
+          <iframe [src]="pdfUrl" width="100%" height="600px"></iframe>
+        </div>
+
+        <div *ngIf="!xmlContent && !cdrContent && !pdfUrl && !errorMessage" class="placeholder">
+          <div class="placeholder-content">
+            <h3>Previsualización de Documentos</h3>
+            <p>Selecciona un documento para previsualizar o descargar</p>
+            <div class="placeholder-icon">📄</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
